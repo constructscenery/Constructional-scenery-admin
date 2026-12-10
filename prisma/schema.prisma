@@ -264,3 +264,11 @@ model MediaFile {
   size      Int
   createdAt DateTime @default(now())
 }
+
+// Website recognition — singleton content document, saved atomically.
+model RecognitionSection {
+  id        Int      @id
+  revision  Int      @default(1)
+  content   Json
+  updatedAt DateTime @updatedAt
+}
