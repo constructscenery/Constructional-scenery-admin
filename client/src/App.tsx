@@ -20,6 +20,7 @@ import { Contact } from "@/pages/Contact";
 import { Footer } from "@/pages/Footer";
 import { Bio } from "@/pages/Bio";
 import { MediaLibrary } from "@/pages/MediaLibrary";
+import { Recognition } from "@/pages/Recognition";
 
 export default function App() {
   return (
@@ -53,6 +54,7 @@ export default function App() {
               <Route path="/sustainability" element={<Sustainability />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/footer" element={<Footer />} />
+              <Route path="/recognition" element={<Recognition />} />
               <Route path="/bio" element={<Bio />} />
               <Route path="/media" element={<MediaLibrary />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
