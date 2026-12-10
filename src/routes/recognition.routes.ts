@@ -2,7 +2,6 @@ import { Router, Request, Response, NextFunction } from "express";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma";
 import { requireAuth } from "../middleware/auth";
-import { validate } from "../middleware/validate";
 import { recognitionContentSchema, recognitionSaveSchema, publicRecognition } from "../schemas/recognition.schema";
 import { defaultRecognition } from "../lib/recognitionDefaults";
 
@@ -24,9 +23,15 @@ router.get("/admin", requireAuth, async (_req: Request, res: Response, next: Nex
   } catch (err) { next(err); }
 });
 
-router.put("/admin", requireAuth, validate(recognitionSaveSchema), async (req: Request, res: Response, next: NextFunction) => {
+router.put("/admin", requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { revision, content } = recognitionSaveSchema.parse(req.body);
+    const parsed = recognitionSaveSchema.safeParse(req.body);
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      res.status(400).json({ success: false, data: null, message: issue.message + (issue.path.length ? " (" + issue.path.join(".") + ")" : "") });
+      return;
+    }
+    const { revision, content } = parsed.data;
     // Accept only images uploaded to the existing company media library.
     const urls = [...new Set(content.productions.map(p => p.imageUrl).filter(Boolean))];
     if (urls.length) {
