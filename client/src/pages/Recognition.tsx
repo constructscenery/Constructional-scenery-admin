@@ -27,6 +27,7 @@ function Field({ label, value, onChange, multiline = false }: { label: string; v
 function Editor({ initial }: { initial: RecognitionDocument }) {
   const qc = useQueryClient();
   const [doc, setDoc] = useState(initial);
+  const [uploading, setUploading] = useState(0);
   const content = doc.content;
   const patch = (data: Partial<RecognitionContent>) => setDoc(d => ({ ...d, content: { ...d.content, ...data } }));
   const update = (id: string, data: Partial<RecognitionProduction>) => setDoc(d => ({ ...d, content: { ...d.content, productions: d.content.productions.map(p => p.id === id ? { ...p, ...data } : p) } }));
@@ -46,8 +47,8 @@ function Editor({ initial }: { initial: RecognitionDocument }) {
     },
     onError: e => toast.error(getErrorMessage(e)),
   });
-  return <form className="space-y-6" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
-    <fieldset disabled={save.isPending} className="space-y-6">
+  return <form className="space-y-6" onSubmit={e => { e.preventDefault(); if (!uploading && !save.isPending) save.mutate(); }}>
+    <fieldset disabled={save.isPending || uploading > 0} className="space-y-6">
       <div className="rounded-lg border p-5 space-y-4">
         <h2 className="text-lg font-semibold">Section copy</h2>
         <p className="text-sm text-muted-foreground">Draft award claims must be checked against official records and construction credits before publishing. Nothing is visible until the section is enabled and at least one reviewed production is marked visible.</p>
@@ -79,7 +80,7 @@ function Editor({ initial }: { initial: RecognitionDocument }) {
           <Field label="Production designer" value={p.designer} onChange={designer => update(p.id, { designer })} />
           <Field label="Construction credit (exact scope)" value={p.constructionCredit} onChange={constructionCredit => update(p.id, { constructionCredit })} />
         </div>
-        <ImageUpload label="Production photograph" accept="image/*" value={p.imageUrl} onChange={imageUrl => update(p.id, { imageUrl })} />
+        <ImageUpload label="Production photograph" accept="image/*" onUploadingChange={busy => setUploading(n => Math.max(0, n + (busy ? 1 : -1)))} value={p.imageUrl} onChange={imageUrl => update(p.id, { imageUrl })} />
         <Field label="Photograph description (alt text)" value={p.imageAlt} onChange={imageAlt => update(p.id, { imageAlt })} />
         <div className="flex items-center justify-between"><Label>Awards and nominations</Label>
           <Button type="button" variant="outline" size="sm" onClick={() => update(p.id, { awards: [...p.awards, emptyAward()] })}>Add award</Button></div>
@@ -97,7 +98,7 @@ function Editor({ initial }: { initial: RecognitionDocument }) {
         })}
       </section>)}
       <div className="sticky bottom-0 flex items-center gap-3 border-t bg-background py-4">
-        <Button type="submit" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save changes"}</Button>
+        <Button type="submit" disabled={save.isPending}>{uploading > 0 ? "Uploading photograph…" : save.isPending ? "Saving…" : "Save changes"}</Button>
         <Button type="button" variant="outline" onClick={() => { if (window.confirm("Reload and discard any unsaved changes?")) window.location.reload(); }}>Reload</Button>
         <span className="text-sm text-muted-foreground">{content.enabled ? "Public on save (reviewed entries only)" : "Hidden on save"}</span>
       </div>
