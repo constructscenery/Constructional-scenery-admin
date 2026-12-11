@@ -1,0 +1,28 @@
+name: Recognition admin validation
+on:
+  push:
+    branches: [feature/awards-recognition]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  api-and-editor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build
+      - run: npx tsx --test src/schemas/recognition.test.ts
+      - run: npm ci
+        working-directory: client
+      - run: npm run build
+        working-directory: client

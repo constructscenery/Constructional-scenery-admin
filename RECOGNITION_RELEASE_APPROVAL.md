@@ -1,0 +1,6 @@
+# Owner-approved recognition release — 11 December 2026
+Owner requests publication on constructscenery.co.uk and continued editability through the existing site admin. Keep the recognition gratitude-first; awards belong to the creative teams/productions. Feature branch is under release validation, not yet deployed. Cannes Lions 2026 official result table confirms Silver Lion for Unavailable, Production Design/Art Direction. The One Club ADC archive confirms Gold Cube for Art Direction/Motion - Single. One Show entry and all additional draft claims require verification before enabling; approved photograph must come from company media library.
+Sources for internal checking:
+https://www.lovethework.com/en/awards/results/cannes-lions?entry_type_id=12&year=2026
+https://www.oneclub.org/awards/adcawards/-adtitle/Unavailable/2026
+Deployment must be coordinated: actual custom domain and Vercel Git project verified first, staging test, backup and additive RecognitionSection SQL applied through authorized migration route, API then admin/website, content reviewed and enabled by admin. No production migration or publication yet. Never reset or seed existing databases.
