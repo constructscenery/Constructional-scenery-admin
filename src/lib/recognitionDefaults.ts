@@ -11,9 +11,9 @@ export const defaultRecognition: RecognitionContent = {
   note: "Recognition shown is awarded to the productions and their creative teams.",
   productions: [
     { id: "unavailable", title: "Unavailable", subtitle: "Squarespace · Super Bowl LX", year: "2026", designer: "James Price", constructionCredit: "Construct Scenery Limited", imageUrl: "", imageAlt: "", visible: false, awards: [
-      { organisation: "Cannes Lions", distinction: "Silver", category: "Production Design / Art Direction", year: "2026" },
-      { organisation: "ADC Awards", distinction: "Gold", category: "Art Direction / Motion", year: "2026" },
-      { organisation: "The One Show", distinction: "Silver", category: "Craft / Art Direction", year: "2026" },
+      { organisation: "Cannes Lions", distinction: "Silver Lion", category: "Production Design / Art Direction", year: "2026" },
+      { organisation: "ADC Awards", distinction: "Gold Cube", category: "Art Direction / Motion – Single", year: "2026" },
+      { organisation: "The One Show", distinction: "Silver Pencil", category: "Craft / Art Direction", year: "2026" },
     ] },
     { id: "the-father", title: "The Father", subtitle: "Feature film", year: "2020", designer: "Peter Francis", constructionCredit: "Construct Scenery Limited", imageUrl: "", imageAlt: "", visible: false, awards: [
       { organisation: "British Film Designers Guild", distinction: "Winner", category: "Production Design — Independent Feature Film, Contemporary", year: "2021" },
