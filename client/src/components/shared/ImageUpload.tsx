@@ -13,9 +13,10 @@ interface ImageUploadProps {
   onChange: (url: string) => void;
   label?: string;
   accept?: string;
+  onUploadingChange?: (uploading: boolean) => void;
 }
 
-export function ImageUpload({ value, onChange, label = "Image", accept = "image/*,video/*" }: ImageUploadProps) {
+export function ImageUpload({ value, onChange, label = "Image", accept = "image/*,video/*", onUploadingChange }: ImageUploadProps) {
   const [progress, setProgress] = useState<number | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,6 +26,7 @@ export function ImageUpload({ value, onChange, label = "Image", accept = "image/
 
   const handleFile = async (file: File) => {
     setProgress(0);
+    onUploadingChange?.(true);
     try {
       const res = await uploadApi.uploadWithProgress(file, setProgress);
       onChange(res.data.url);
@@ -34,6 +36,7 @@ export function ImageUpload({ value, onChange, label = "Image", accept = "image/
       toast.error("Upload failed");
     } finally {
       setProgress(null);
+      onUploadingChange?.(false);
     }
   };
 

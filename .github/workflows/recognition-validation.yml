@@ -1,0 +1,45 @@
+name: Recognition admin validation
+on:
+  push:
+    branches: [feature/awards-recognition]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  api-and-editor:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: recognition_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://test:test@127.0.0.1:5432/recognition_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build
+      - run: npx tsx --test src/schemas/recognition.test.ts
+      - run: npx tsx --test src/lib/recognitionMigration.test.ts
+      - run: npm ci
+        working-directory: client
+      - run: npm run build
+        working-directory: client

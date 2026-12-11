@@ -19,6 +19,7 @@ const navItems = [
   { to: "/testimonials", label: "Testimonials", icon: MessageSquare },
   { to: "/sustainability", label: "Sustainability", icon: Leaf },
   { to: "/contact", label: "Contact / CTA", icon: Phone },
+  { to: "/recognition", label: "Awards & Recognition", icon: BookOpen },
   { to: "/footer", label: "Footer", icon: AlignLeft },
   { to: "/bio", label: "Bio Page", icon: Users },
 ];
