@@ -1,7 +1,7 @@
 name: Recognition admin validation
 on:
   push:
-    branches: [feature/awards-recognition]
+    branches: [feature/awards-recognition, feature/compact-contact]
   pull_request:
     branches: [main]
 permissions:
@@ -38,6 +38,7 @@ jobs:
       - run: npx prisma generate
       - run: npm run build
       - run: npx tsx --test src/schemas/recognition.test.ts
+      - run: npx tsx --test src/schemas/contact.test.ts
       - run: npx tsx --test src/lib/recognitionMigration.test.ts
       - run: npm ci
         working-directory: client
