@@ -15,13 +15,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { FormField } from "@/components/shared/FormField";
 
+const destination = z.string().trim().max(254).refine(v => z.string().email().safeParse(v).success || (/^(?:\+|00)?[0-9][0-9 ()-]{5,24}$/.test(v) && v.replace(/\D/g, "").length >= 7 && v.replace(/\D/g, "").length <= 15), "Enter a valid telephone number or email address");
+
 const schema = z.object({
   headline: z.string().min(1),
   bodyText: z.string().min(1),
   cta1Label: z.string().min(1),
-  cta1Email: z.string().email(),
+  cta1Email: destination,
   cta2Label: z.string().min(1),
-  cta2Email: z.string().email(),
+  cta2Email: destination,
 });
 type FormData = z.infer<typeof schema>;
 
@@ -42,21 +44,21 @@ export function Contact() {
 
   return (
     <div>
-      <PageHeader title="Contact / CTA Section" description="The 'Let's build something extraordinary' call-to-action section." />
+      <PageHeader title="Contact / CTA Section" description="Compact contact strip below awards. Enter a telephone number or email address in each contact field." />
       <form onSubmit={handleSubmit((v) => mutateAsync(v))}>
         <Card><CardContent className="space-y-5 pt-6">
-          <FormField label="Headline" error={errors.headline?.message}>
+          <FormField label="Legacy headline (not displayed)" error={errors.headline?.message}>
             <Input {...register("headline")} placeholder="Let's build something extraordinary." />
           </FormField>
-          <FormField label="Body Text" error={errors.bodyText?.message}>
+          <FormField label="Legacy body text (not displayed)" error={errors.bodyText?.message}>
             <Textarea {...register("bodyText")} rows={3} />
           </FormField>
           <Separator />
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="CTA 1 Label" error={errors.cta1Label?.message}><Input {...register("cta1Label")} placeholder="Start your project" /></FormField>
-            <FormField label="CTA 1 Email" error={errors.cta1Email?.message}><Input {...register("cta1Email")} type="email" placeholder="hello@constructscenery.co.uk" /></FormField>
-            <FormField label="CTA 2 Label" error={errors.cta2Label?.message}><Input {...register("cta2Label")} placeholder="Book a consultation" /></FormField>
-            <FormField label="CTA 2 Email" error={errors.cta2Email?.message}><Input {...register("cta2Email")} type="email" placeholder="hello@constructscenery.co.uk" /></FormField>
+            <FormField label="Contact 1 Label" error={errors.cta1Label?.message}><Input {...register("cta1Label")} placeholder="Start your project" /></FormField>
+            <FormField label="Contact 1 Phone / Email" error={errors.cta1Email?.message}><Input {...register("cta1Email")} type="text" placeholder="Phone number or email" /></FormField>
+            <FormField label="Contact 2 Label" error={errors.cta2Label?.message}><Input {...register("cta2Label")} placeholder="Book a consultation" /></FormField>
+            <FormField label="Contact 2 Phone / Email" error={errors.cta2Email?.message}><Input {...register("cta2Email")} type="text" placeholder="Phone number or email" /></FormField>
           </div>
         </CardContent></Card>
         <div className="mt-6 flex justify-end"><Button type="submit" disabled={isSubmitting}>{isSubmitting ? "Saving…" : "Save Changes"}</Button></div>
